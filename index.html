@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Be my Valentine?</title>
+    <link href="https://fonts.googleapis.com/css2?family=Indie+Flower&display=swap" rel="stylesheet">
+    <style>
+        body {
+            /* Pinker Grundton */
+            background-color: #ffb6c1; 
+            /* SVG-Muster für die Herzen im Hintergrund (eingebettet, damit keine extra Datei nötig ist) */
+            background-image: url("data:image/svg+xml,%3Csvg width='52' height='48' viewBox='0 0 52 48' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.3'%3E%3Cpath d='M26 34.64l-1.429-1.428C8.69 17.78 8.69 10 14.92 10c3.562 0 6.614 2.127 8.162 5.149L26 21.48l2.919-6.332c1.548-3.022 4.6-5.149 8.162-5.149 6.23 0 6.23 7.784-9.651 22.503L26 34.64zM26 10.64l-1.429-1.428C8.69-6.22 8.69-14 14.92-14c3.562 0 6.614 2.127 8.162 5.149L26-2.52l2.919-6.332c1.548-3.022 4.6-5.149 8.162-5.149 6.23 0 6.23 7.784-9.651 22.503L26 10.64z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            background-size: 50px 50px; /* Größe des Musters */
+            
+            /* Anwenden der Doodle-Schriftart */
+            font-family: 'Indie Flower', cursive, sans-serif;
+            
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        h1 {
+            color: #d6006f; /* Dunkleres Pink für den Text */
+            font-size: 4rem; /* Text noch etwas größer */
+            margin-bottom: 40px;
+            text-shadow: 3px 3px 0px rgba(255, 255, 255, 0.5); /* Weißer Schatten für besseren Kontrast */
+            font-weight: bold;
+            animation: wobble 2s infinite ease-in-out;
+        }
+
+        /* Container ist jetzt etwas transparenter, damit der Hintergrund durchscheint */
+        .container {
+            background: rgba(255, 255, 255, 0.85);
+            padding: 50px;
+            border-radius: 30px;
+            /* Ein "gekritzelter" Rahmen */
+            border: 4px dashed #d6006f;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            max-width: 90%;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            /* Auch die Buttons nutzen die Doodle-Schrift */
+            font-family: 'Indie Flower', cursive, sans-serif;
+            padding: 15px 50px;
+            font-size: 2rem;
+            border: 3px solid;
+            border-radius: 60px; /* Etwas unrundere Buttons */
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: bold;
+            box-shadow: 3px 3px 0px rgba(0,0,0,0.1);
+        }
+
+        #yes-btn {
+            background-color: #52d173;
+            color: white;
+            border-color: #40a35a;
+        }
+
+        #no-btn {
+            background-color: #ff5f5f;
+            color: white;
+            border-color: #c93a3a;
+        }
+
+        button:hover {
+            transform: scale(1.1) rotate(-2deg); /* Kleines Wackeln beim Hover */
+            box-shadow: 5px 5px 0px rgba(0,0,0,0.1);
+        }
+
+        #response-text {
+            font-size: 2.5rem;
+            color: #d6006f;
+            margin-top: 20px;
+            font-weight: bold;
+            display: none;
+        }
+
+        /* Eine leicht wackelige Animation für die Überschrift */
+        @keyframes wobble {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-2deg); }
+            75% { transform: rotate(2deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1 id="main-text">Will you be my Valentine?</h1>
+        
+        <div class="btn-group" id="buttons">
+            <button id="yes-btn" onclick="sayYes()">Ja</button>
+            <button id="no-btn" onclick="sayNo()">Nein</button>
+        </div>
+
+        <div id="response-text"></div>
+    </div>
+
+    <script>
+        function sayYes() {
+            document.getElementById('buttons').style.display = 'none';
+            document.getElementById('main-text').style.display = 'none';
+            
+            const responseDiv = document.getElementById('response-text');
+            responseDiv.style.display = 'block';
+            // Emoji noch größer gemacht
+            responseDiv.innerHTML = "<div style='font-size: 8rem;'>🤗</div><br>yayyyy";
+        }
+
+        function sayNo() {
+            document.getElementById('buttons').style.display = 'none';
+            document.getElementById('main-text').style.display = 'none';
+            
+            const responseDiv = document.getElementById('response-text');
+            responseDiv.style.display = 'block';
+            responseDiv.innerHTML = "du meintest ja oder? hast eh keine wahl <br><br> <span style='font-size: 5rem;'>🤨😝</span>";
+        }
+    </script>
+
+</body>
+</html>
